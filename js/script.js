@@ -33,7 +33,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateLabel() {
     if (!themeLabel) return;
     var t = currentTheme();
-    themeLabel.textContent = t === "system" ? "Auto" : (t === "dark" ? "Dark" : "Light");
+    // Label names the theme a click switches to, not the current one.
+    themeLabel.textContent = t === "system" ? "Auto" : (t === "dark" ? "Light" : "Dark");
   }
 
   updateLabel();
