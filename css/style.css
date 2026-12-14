@@ -267,12 +267,13 @@ nav.site-nav a.active::before { height: 65%; }
 .theme-toggle:active { transform: translateY(0) scale(0.96); }
 .theme-toggle.flip { animation: toggle-pop 0.35s ease; }
 .theme-toggle svg { width: 14px; height: 14px; flex: 0 0 14px; transition: transform 0.3s ease; }
-.theme-toggle .icon-dark { display: none; }
-:root[data-theme="dark"] .theme-toggle .icon-light { display: none; }
-:root[data-theme="dark"] .theme-toggle .icon-dark { display: block; }
+/* The icon shows the theme a click switches to: moon in light mode, sun in dark. */
+.theme-toggle .icon-light { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-dark { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-light { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .icon-light { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle .icon-dark { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-dark { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-light { display: block; }
 }
 
 /* ---------- Content ---------- */

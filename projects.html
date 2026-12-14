@@ -62,12 +62,35 @@
     <button class="theme-toggle" aria-label="Toggle color theme">
       <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
       <svg class="icon-dark" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      <span class="theme-label">Auto</span>
+      <span class="theme-label">Dark</span>
     </button>
   </aside>
 
   <main class="content">
     <h2>Projects</h2>
+
+    <div class="project-card">
+      <h4>Tail-Risk Portfolio Optimization</h4>
+      <p>Course project for Optimization Models and Methods (IEOR 4004) at Columbia University, Fall 2026.</p>
+      <ul>
+        <li>Implemented the team's conditional value-at-risk (CVaR) minimization model as a linear program in Gurobi over nine U.S. sector ETFs, with return and position constraints</li>
+        <li>Cut in-sample daily 95% CVaR to 1.74% from 2.23% under equal weighting, and backtested the portfolio out of sample on CRSP data against minimum-variance and equal-weight benchmarks</li>
+        <li>Ran sensitivity analysis on key model parameters and their effect on optimal weights and CVaR</li>
+      </ul>
+      <div class="project-links">
+        <a href="papers/tail-risk-portfolio-optimization.pdf" target="_blank" rel="noopener">Report (PDF)</a>
+        <a href="publications.html">Publications</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h4>HFT System in C++</h4>
+      <p>Course project for Programming for Financial Engineering (IEOR 4741) at Columbia University, Fall 2026.</p>
+      <ul>
+        <li>Building a low-latency trading system in C++ with a 4-person team, including a local order book, multithreading, and lock-free inter-process communication over shared memory</li>
+        <li>Reducing hot-path latency with custom allocators, lock-free ring buffers, and CRTP, and measuring median and tail (p99) latency with the trading arena's replay tools</li>
+      </ul>
+    </div>
 
     <div class="project-card">
       <h4>StockGPT</h4>

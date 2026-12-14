@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Theme toggle (light/dark/system). The initial data-theme attribute is
+  // Theme toggle (light/dark; follows the OS until one is picked). The initial data-theme attribute is
   // already set by the inline script in <head> to avoid a flash.
   var themeToggle = document.querySelector(".theme-toggle");
   var themeLabel = themeToggle ? themeToggle.querySelector(".theme-label") : null;
@@ -30,20 +30,28 @@ document.addEventListener("DOMContentLoaded", function () {
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
 
+  function isDarkNow() {
+    var t = currentTheme();
+    return t === "dark" || (t === "system" && systemPrefersDark());
+  }
+
   function updateLabel() {
     if (!themeLabel) return;
-    var t = currentTheme();
     // Label names the theme a click switches to, not the current one.
-    themeLabel.textContent = t === "system" ? "Auto" : (t === "dark" ? "Light" : "Dark");
+    themeLabel.textContent = isDarkNow() ? "Light" : "Dark";
   }
 
   updateLabel();
 
+  // Keep the label right if the OS theme changes while no choice is saved.
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", updateLabel);
+  }
+
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      var t = currentTheme();
-      var isDark = t === "dark" || (t === "system" && systemPrefersDark());
-      var next = isDark ? "light" : "dark";
+      var next = isDarkNow() ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
       updateLabel();
