@@ -7,7 +7,12 @@
 <meta name="description" content="Projects by Anuj Jadhav." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+<meta name="theme-color" content="#0d6e60" />
 <link rel="stylesheet" href="css/style.css" />
 <script>
   (function () {
@@ -28,7 +33,7 @@
         <h1>Anuj Jadhav</h1>
         <p class="title">MS Operations Research, Columbia University</p>
         <p class="location">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <i data-lucide="map-pin"></i>
           New York, NY
         </p>
       </div>
@@ -37,7 +42,7 @@
 
     <ul class="contact-list">
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+        <i data-lucide="mail"></i>
         <a href="mailto:apj2131@columbia.edu">Email</a>
       </li>
       <li>
@@ -52,10 +57,11 @@
 
     <nav class="site-nav">
       <ul>
-        <li><a href="index.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="cv.html">CV</a></li>
+        <li><a href="index.html"><i data-lucide="user"></i>About</a></li>
+        <li><a href="experience.html"><i data-lucide="briefcase"></i>Experience</a></li>
+        <li><a href="projects.html"><i data-lucide="folder-git-2"></i>Projects</a></li>
+        <li><a href="publications.html"><i data-lucide="book-open"></i>Publications</a></li>
+        <li><a href="cv.html"><i data-lucide="file-text"></i>CV</a></li>
       </ul>
     </nav>
 
@@ -70,67 +76,85 @@
     <h2>Projects</h2>
 
     <div class="project-card">
-      <h4>Tail-Risk Portfolio Optimization</h4>
+      <div class="card-head">
+        <h4>Tail-Risk Portfolio Optimization</h4>
+        <span class="card-date">Fall 2026</span>
+      </div>
       <p>Course project for Optimization Models and Methods (IEOR 4004) at Columbia University, Fall 2026.</p>
       <ul>
         <li>Implemented the team's conditional value-at-risk (CVaR) minimization model as a linear program in Gurobi over nine U.S. sector ETFs, with return and position constraints</li>
         <li>Cut in-sample daily 95% CVaR to 1.74% from 2.23% under equal weighting, and backtested the portfolio out of sample on CRSP data against minimum-variance and equal-weight benchmarks</li>
         <li>Ran sensitivity analysis on key model parameters and their effect on optimal weights and CVaR</li>
       </ul>
-      <div class="project-links">
-        <a href="papers/tail-risk-portfolio-optimization.pdf" target="_blank" rel="noopener">Report (PDF)</a>
-        <a href="publications.html">Publications</a>
-      </div>
+      <ul class="tags"><li>Python</li><li>Gurobi</li><li>Linear programming</li><li>CVaR</li><li>CRSP</li></ul>
     </div>
 
     <div class="project-card">
-      <h4>HFT System in C++</h4>
+      <div class="card-head">
+        <h4>HFT System in C++</h4>
+        <span class="card-date">Fall 2026</span>
+      </div>
       <p>Course project for Programming for Financial Engineering (IEOR 4741) at Columbia University, Fall 2026.</p>
       <ul>
         <li>Building a low-latency trading system in C++ with a 4-person team, including a local order book, multithreading, and lock-free inter-process communication over shared memory</li>
         <li>Reducing hot-path latency with custom allocators, lock-free ring buffers, and CRTP, and measuring median and tail (p99) latency with the trading arena's replay tools</li>
       </ul>
+      <ul class="tags"><li>C++</li><li>Multithreading</li><li>Lock-free IPC</li><li>Order book</li></ul>
     </div>
 
     <div class="project-card">
-      <h4>StockGPT</h4>
+      <div class="card-head">
+        <h4>StockGPT</h4>
+        <span class="card-date">2026</span>
+      </div>
       <p>A stock analysis application combining financial data retrieval with machine learning models and predictors to generate insights on equities.</p>
+      <ul class="tags"><li>Python</li><li>Time series</li><li>LSTM</li><li>Prophet</li></ul>
       <div class="project-links">
-        <a href="https://github.com/anuj-jadhav" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/anuj-jadhav" target="_blank" rel="noopener">GitHub<i data-lucide="arrow-up-right"></i></a>
       </div>
     </div>
 
     <div class="project-card">
-      <h4>AI-Powered Financial Wellness Coach</h4>
+      <div class="card-head">
+        <h4>AI-Powered Financial Wellness Coach</h4>
+      </div>
       <p>Senior capstone project in partnership with the Michigan State University Federal Credit Union (MSUFCU).</p>
       <ul>
         <li>Designed and built an AI-driven financial coaching platform using Next.js, FastAPI, PostgreSQL, and OpenAI to provide personalized budgeting insights to credit union members</li>
         <li>Implemented a secure middleware layer using Model Context Protocol (MCP) and FastMCP, enabling modular integration between AI models, banking APIs, and frontend components</li>
         <li>Presented the solution to MSUFCU executives, demonstrating increased financial literacy, member engagement, and cross-selling potential through AI-driven recommendations</li>
       </ul>
+      <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>OpenAI</li><li>FastMCP</li></ul>
     </div>
 
     <div class="project-card">
-      <h4>HelpUnity</h4>
+      <div class="card-head">
+        <h4>HelpUnity</h4>
+      </div>
       <p>Initiated HelpUnity, a venture focused on creating a fundraising and volunteering platform connecting volunteers and organizations, aiming to revolutionize community engagement and support.</p>
+      <ul class="tags"><li>React Native</li><li>Firebase</li><li>GCP</li></ul>
       <div class="project-links">
-        <a href="https://www.help-unity.com" target="_blank" rel="noopener">Website</a>
-        <a href="https://apps.apple.com/us/app/helpunity/id6751427175" target="_blank" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=com.helpunity.app" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://www.help-unity.com" target="_blank" rel="noopener">Website<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://apps.apple.com/us/app/helpunity/id6751427175" target="_blank" rel="noopener">App Store<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://play.google.com/store/apps/details?id=com.helpunity.app" target="_blank" rel="noopener">Google Play<i data-lucide="arrow-up-right"></i></a>
       </div>
     </div>
 
     <div class="project-card">
-      <h4>Michigan State Orientation App</h4>
+      <div class="card-head">
+        <h4>Michigan State Orientation App</h4>
+        <span class="card-date">2023 – 2025</span>
+      </div>
       <p>A cross-platform mobile app for MSU Orientation built with React Native and Firebase, enhancing the experience for 11,000+ incoming students.</p>
       <ul>
         <li>Integrated Okta SSO with an OIDC flow for secure authentication and implemented CI/CD pipelines via GitLab for efficient, reliable updates</li>
         <li>Built features like orientation leader profiles, podcast/newsletter hubs, and real-time check-ins to boost engagement and accessibility</li>
         <li>Created a friendly competition system within residential neighborhoods using leaderboards and challenges to drive participation</li>
       </ul>
+      <ul class="tags"><li>React Native</li><li>Firebase</li><li>Okta SSO</li><li>GitLab CI/CD</li></ul>
       <div class="project-links">
-        <a href="https://apps.apple.com/us/app/michigan-state-orientation/id6593659522" target="_blank" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=edu.msu.michiganstateorientation" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://apps.apple.com/us/app/michigan-state-orientation/id6593659522" target="_blank" rel="noopener">App Store<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://play.google.com/store/apps/details?id=edu.msu.michiganstateorientation" target="_blank" rel="noopener">Google Play<i data-lucide="arrow-up-right"></i></a>
       </div>
     </div>
 
@@ -140,6 +164,8 @@
   </main>
 
 </div>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

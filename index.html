@@ -7,7 +7,12 @@
 <meta name="description" content="Anuj Jadhav — MS Operations Research student at Columbia University, focused on quantitative finance, derivatives pricing, and portfolio optimization." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+<meta name="theme-color" content="#0d6e60" />
 <link rel="stylesheet" href="css/style.css" />
 <script>
   (function () {
@@ -28,7 +33,7 @@
         <h1>Anuj Jadhav</h1>
         <p class="title">MS Operations Research, Columbia University</p>
         <p class="location">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <i data-lucide="map-pin"></i>
           New York, NY
         </p>
       </div>
@@ -37,7 +42,7 @@
 
     <ul class="contact-list">
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+        <i data-lucide="mail"></i>
         <a href="mailto:apj2131@columbia.edu">Email</a>
       </li>
       <li>
@@ -52,10 +57,11 @@
 
     <nav class="site-nav">
       <ul>
-        <li><a href="index.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="cv.html">CV</a></li>
+        <li><a href="index.html"><i data-lucide="user"></i>About</a></li>
+        <li><a href="experience.html"><i data-lucide="briefcase"></i>Experience</a></li>
+        <li><a href="projects.html"><i data-lucide="folder-git-2"></i>Projects</a></li>
+        <li><a href="publications.html"><i data-lucide="book-open"></i>Publications</a></li>
+        <li><a href="cv.html"><i data-lucide="file-text"></i>CV</a></li>
       </ul>
     </nav>
 
@@ -67,18 +73,36 @@
   </aside>
 
   <main class="content">
-    <h2>About me</h2>
+    <section class="hero">
+      <p class="eyebrow">MS Operations Research &middot; Columbia University</p>
+      <h2 class="hero-title">Hi, I'm Anuj.</h2>
+      <div class="hero-meta">
+        <span class="hero-loc"><i data-lucide="map-pin"></i>New York, NY</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="cv.pdf" download><i data-lucide="download"></i>Download CV</a>
+        <a class="btn-outline" href="mailto:apj2131@columbia.edu"><i data-lucide="mail"></i>Get in touch</a>
+      </div>
+    </section>
 
     <section>
-      <p>Hi! I am an Operations Research student at Columbia University, with a strong interest in quantitative finance and financial engineering.</p>
-      <p>I have been building a foundation in statistical modeling, machine learning, and optimization.</p>
+      <h3>About</h3>
+      <p>I am an Operations Research student at Columbia University, with a strong interest in quantitative finance and financial engineering.</p>
+      <p>I have been building a foundation in statistical modeling, stochastic calculus, machine learning, and optimization.</p>
       <p>More recently, I have been focusing on derivatives pricing, stochastic modeling, portfolio optimization, and risk management, with an interest in problems such as option pricing, alpha generation, and volatility forecasting.</p>
-      <p>I am looking for opportunities in quant where I can contribute to research and modeling work in areas such as derivatives pricing, risk, and portfolio construction.</p>
+      <p>I am particularly interested in research and modeling work in areas such as derivatives pricing, risk, and portfolio construction.</p>
     </section>
 
     <section>
       <h3>Research Interests</h3>
-      <p>Stochastic control, stochastic modeling, optimization under uncertainty, reinforcement learning, deep learning, financial engineering.</p>
+      <ul class="chips">
+        <li>Stochastic control</li>
+        <li>Stochastic modeling</li>
+        <li>Optimization under uncertainty</li>
+        <li>Reinforcement learning</li>
+        <li>Deep learning</li>
+        <li>Financial engineering</li>
+      </ul>
     </section>
 
     <div class="footer">
@@ -87,6 +111,8 @@
   </main>
 
 </div>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

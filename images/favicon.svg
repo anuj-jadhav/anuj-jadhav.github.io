@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    path { fill: #111111; }
+    /* White letters on dark browser chrome so the icon stays visible. */
+    @media (prefers-color-scheme: dark) {
+      path { fill: #ffffff; }
+    }
+  </style>
+  <!-- "AJ" in Space Grotesk Bold, converted to outlines. -->
+  <path d="M3 49.09 12.17 14.21H23.63L32.8 49.09H26.02L24.13 41.42H11.67L9.78 49.09ZM13.21 35.34H22.58L18.35 18.35H17.45ZM46 49.79Q40.62 49.79 37.46 46.85Q34.29 43.91 34.29 38.63V35.34H40.87V38.63Q40.87 40.97 42.16 42.29Q43.46 43.61 45.8 43.61Q47.99 43.61 49.22 42.31Q50.44 41.02 50.44 38.63V20.19H44.46V14.21H61V20.19H57.01V38.63Q57.01 44.06 54.07 46.92Q51.13 49.79 46 49.79Z"/>
+</svg>

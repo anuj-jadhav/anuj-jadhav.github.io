@@ -66,4 +66,42 @@ document.addEventListener("DOMContentLoaded", function () {
       themeToggle.classList.remove("flip");
     });
   }
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var cards = document.querySelectorAll(".project-card");
+
+  // Cursor spotlight on cards.
+  cards.forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // Swap <i data-lucide="..."> placeholders for Lucide SVG icons.
+  if (window.lucide) window.lucide.createIcons();
+
+  // Scroll animations (AOS). The data-aos attributes are added here rather
+  // than in the HTML, so if AOS fails to load nothing is left hidden.
+  if (window.AOS && !reduceMotion) {
+    var targets = [];
+    document.querySelectorAll(".content > *").forEach(function (el) {
+      // The timeline animates item by item instead of as one block.
+      if (el.querySelector(".timeline")) {
+        var label = el.querySelector("h3");
+        if (label) targets.push(label);
+        el.querySelectorAll(".timeline-item").forEach(function (item) { targets.push(item); });
+      } else {
+        targets.push(el);
+      }
+    });
+    targets.forEach(function (el, i) {
+      el.setAttribute("data-aos", "fade-up");
+      // Stagger the first screenful; later ones animate as they scroll in.
+      if (i < 4) el.setAttribute("data-aos-delay", String(i * 80));
+    });
+    window.AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 40 });
+  }
 });
